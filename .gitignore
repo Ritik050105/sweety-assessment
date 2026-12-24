@@ -6,3 +6,5 @@ dist/
 *.log
 coverage/
 .local-db/
+test-results/
+playwright-report/

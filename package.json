@@ -12,7 +12,8 @@
     "client": "vite --host 127.0.0.1",
     "build": "vite build",
     "start": "node --env-file=.env server/index.js",
-    "db:local": "node scripts/local-db.js"
+    "db:local": "node scripts/local-db.js",
+    "test:browser": "node --env-file=.env node_modules/@playwright/test/cli.js test"
   },
   "engines": {
     "node": ">=22"
@@ -28,6 +29,7 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "embedded-postgres": "17.12.0-beta.19",
     "vite": "^8.4.6"
   }

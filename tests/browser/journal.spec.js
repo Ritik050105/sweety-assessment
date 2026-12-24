@@ -1,0 +1,62 @@
+import { test, expect } from '@playwright/test';
+import pg from 'pg';
+const email = 'browser-' + Date.now() + '@example.test';
+test.afterAll(async () => {
+  const pool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  try { await pool.query('DELETE FROM users WHERE email=$1', [email]); }
+  finally { await pool.end(); }
+});
+test('register, add, reject duplicate, edit, reload, report and delete through the UI', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name:'New to Sweety? Create an account' }).click();
+  await page.getByLabel('Name', { exact:true }).fill('Browser Demo');
+  await page.getByLabel('Email', { exact:true }).fill(email);
+  await page.getByLabel('Password', { exact:true }).fill('BrowserDemo2026!');
+  await page.getByRole('button', { name:'Create account', exact:true }).click();
+  await expect(page.getByRole('heading', { name:'Hello, Browser Demo.' })).toBeVisible();
+  await expect(page.getByText('No readings in this period yet.', { exact:false })).toBeVisible();
+  const value = page.getByLabel('Glucose value');
+  await value.fill('40');
+  await page.getByRole('button', { name:'Add reading', exact:true }).click();
+  await expect(page.getByRole('status')).toHaveText('Reading added.');
+  await expect(page.getByText('40 mg/dL', { exact:true })).toBeVisible();
+  await value.fill('50');
+  await page.getByRole('button', { name:'Add reading', exact:true }).click();
+  await expect(page.getByRole('alert')).toContainText('already have a reading');
+  await page.getByRole('button', { name:'Edit Morning (fasting)', exact:true }).click();
+  await value.fill('600');
+  await page.getByRole('button', { name:'Save changes' }).click();
+  await expect(page.getByRole('status')).toHaveText('Reading updated.');
+  await page.reload();
+  await expect(page.getByText('600 mg/dL', { exact:true })).toBeVisible();
+  await page.getByRole('button', { name:'Month-to-date', exact:true }).click();
+  await expect(page.getByText('600.0', { exact:true })).toBeVisible();
+  await page.getByRole('button', { name:'Previous month', exact:true }).click();
+  await expect(page.getByText('No readings in this period yet.', { exact:false })).toBeVisible();
+  page.once('dialog', dialog => dialog.accept());
+  await page.getByRole('button', { name:'Delete Morning (fasting)', exact:true }).click();
+  await expect(page.getByRole('status')).toHaveText('Reading deleted.');
+  await expect(page.getByText('0 / 4', { exact:true })).toBeVisible();
+  await page.getByRole('button', { name:'Log out', exact:true }).click();
+  await expect(page.getByRole('heading', { name:'Welcome back' })).toBeVisible();
+});
+test('demo screenshots at desktop and mobile sizes', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name:'Welcome back' })).toBeVisible();
+  await page.screenshot({ path:'docs/screenshots/01-login.png', fullPage:true });
+  await page.getByLabel('Email', { exact:true }).fill('demo@sweety.example');
+  await page.getByLabel('Password', { exact:true }).fill('SweetyDemo2026!');
+  await page.getByRole('button', { name:'Log in', exact:true }).click();
+  await expect(page.getByText('4 / 4', { exact:true })).toBeVisible();
+  await page.screenshot({ path:'docs/screenshots/02-daily-desktop.png', fullPage:true });
+  await page.getByRole('button', { name:'Previous month', exact:true }).click();
+  await expect(page.getByText('No readings in this period yet.', { exact:false })).toHaveCount(0);
+  await expect(page.locator('.stats')).toBeVisible();
+  await page.screenshot({ path:'docs/screenshots/03-previous-month.png', fullPage:true });
+  await page.setViewportSize({ width:390, height:844 });
+  await page.getByRole('button', { name:'Daily', exact:true }).click();
+  await expect(page.locator('.stats')).toBeVisible();
+  await expect(page.getByText('4 / 4', { exact:true })).toBeVisible();
+  await page.screenshot({ path:'docs/screenshots/04-daily-mobile.png', fullPage:true });
+  expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
+});
