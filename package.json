@@ -1,0 +1,19 @@
+{
+  "name": "sweety",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/domain.test.js",
+    "test:integration": "node --env-file=.env --test tests/api.test.js",
+    "dev": "node --env-file=.env --watch server/index.js",
+    "db:migrate": "node --env-file=.env server/migrate.js",
+    "db:seed": "node --env-file=.env server/seed.js",
+    "client": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "start": "node --env-file=.env server/index.js"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
