@@ -86,7 +86,7 @@ npm run build
 - **Build:** creates `dist/`. To serve this built client directly from Express, set `APP_ORIGIN=http://localhost:3001` in your local `.env`, run `npm start`, and open that origin. Restore `APP_ORIGIN=http://localhost:5173` for Vite development.
 
 Verified on Windows on 27 December 2026: **10 domain/runtime + 7 API + 4 browser tests passed**, and the client build passed.
-See [verification details](docs/verification.md). The hosted HTTPS demo was verified through real browser/API flows. External PostgreSQL setup instructions were not separately tested.
+See [verification details](docs/verification.md). The polished hosted HTTPS demo passed 27 browser/API/security checks on revision 4642469 (see hosted verification). External PostgreSQL setup instructions were not separately tested.
 
 ## Environment variables
 
@@ -138,6 +138,9 @@ Glucose must be an integer from 40 through 600 mg/dL, inclusive.
 - [Daily desktop](docs/screenshots/02-daily-desktop.png)
 - [Previous month](docs/screenshots/03-previous-month.png)
 - [Mobile](docs/screenshots/04-daily-mobile.png)
+- [Hosted login](docs/screenshots/hosted-login.png)
+- [Hosted desktop](docs/screenshots/hosted-desktop.png)
+- [Hosted mobile](docs/screenshots/hosted-mobile.png)
 
 All screenshots show only the synthetic demo account.
 
@@ -147,10 +150,10 @@ All screenshots show only the synthetic demo account.
 - Dates before 1900 and future dates are rejected. Email addresses are trimmed and lowercased. Passwords require at least 8 characters and no more than 72 UTF-8 bytes, matching bcrypt's input limit.
 - Monthly means the entire previous calendar month relative to the selected date. For 15 October: daily = 15 October, month-to-date = 1–15 October, monthly = 1–30 September.
 - Average is rounded in PostgreSQL to one decimal; the UI always displays that decimal.
-- Improvements with more time: split the small app into focused components/routes, add versioned migrations, expired-session cleanup, password recovery, broader accessibility/browser testing and configurable timezones. Production deployment would also need HTTPS, a least-privilege database role, shared rate limiting and operational monitoring.
+- Improvements with more time: split the small app into focused components/routes, add versioned migrations, expired-session cleanup, password recovery, broader accessibility/browser testing and configurable timezones. A real production service would also need a least-privilege database role, shared rate limiting and operational monitoring beyond the demo.
 - Optional Redis, doctor roles, background jobs and charts are deliberately omitted to keep the required workflow understandable.
 - AI assistance was used to implement, test and document this project. The candidate should review and understand every change before submission; this repository does not claim unaided human authorship.
-- The demo is deployed at https://sweety-demo-yuq4.onrender.com. Source remains in a private GitHub repository. Public source publication and sending the submission are pending the owner's review and approval.
+- The demo is deployed at https://sweety-demo-yuq4.onrender.com. Source: https://github.com/Ritik050105/sweety-assessment. The deployed application code is revision 4642469; later documentation records its verification.
 
 ## Release and hosting
 

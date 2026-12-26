@@ -1,7 +1,7 @@
 {
   "origin": "https://sweety-demo-yuq4.onrender.com",
-  "revision": "fd0b52f1a3e206fa76947d24dde0f8a70854dacd",
-  "checkedAt": "2026-12-26T22:14:44.754Z",
+  "revision": "46424695c0d921e0aeecb4c50e9a02ad3a5f8ae6",
+  "checkedAt": "2026-12-26T22:19:11.211Z",
   "checks": [
     "HTTPS health 200",
     "HTTPS UI registration",
@@ -24,12 +24,17 @@
     "Logged-out API rejects access",
     "HTTPS UI login",
     "390px viewport has no horizontal overflow",
-    "No browser runtime errors"
+    "No browser runtime errors",
+    "Hosted page status /privacy",
+    "Hosted page status /terms",
+    "Hosted page status /not-a-page",
+    "Hosted privacy notice renders",
+    "Reduced-motion transition disabled"
   ],
   "performance": {
     "description": "10 sequential warm HTTPS report requests from professor; includes network latency, not a load test",
-    "p50Ms": 124,
-    "p95Ms": 377
+    "p50Ms": 122,
+    "p95Ms": 163
   },
   "note": "Only synthetic accounts were created. Test readings were deleted. No real personal data was used. Browser timing is observational, not a zero-lag guarantee."
 }

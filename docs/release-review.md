@@ -4,10 +4,10 @@ One assistant performed these responsibilities sequentially. No separate agents,
 
 | Responsibility | Review and outcome |
 | --- | --- |
-| Product / requirements | Mapped the Kenpath brief to registration, bcrypt login, user-owned CRUD, all value/date/slot limits, daily/MTD/previous-month reports, synthetic seed, README and screenshots. Public GitHub source and employer submission remain approval gates. |
+| Product / requirements | Mapped the Kenpath brief to registration, bcrypt login, user-owned CRUD, all value/date/slot limits, daily/MTD/previous-month reports, synthetic seed, README and screenshots. Public GitHub source approved after review; employer submission remains a separate approval gate. |
 | UX / brand | Custom S-and-dot SVG mark; pine #146b5d, ink #203b37, cream #fff9ed and marigold #edc777. Responsive cards, explicit UTC dates, labels, friendly empty/error states, keyboard skip link and restrained hover transitions. Reduced motion disables transitions/animations. No claim of trademark clearance or global logo uniqueness. |
 | Engineering / security | Parameterized SQL, owner predicates, database constraints, bcrypt cost 12, opaque hashed session tokens, seven-day expiry, HttpOnly/SameSite/Secure cookies, exact-origin/header checks, rate limiting and HTTPS production validation. Separate hosted synthetic database; no local data transferred. |
-| QA / release | 10 domain/runtime tests, 7 real PostgreSQL/API tests, 4 browser tests and a production build passed. Hosted end-to-end evidence is in hosted-verification.json. Readiness uses /api/health. |
+| QA / release | 10 domain/runtime tests, 7 real PostgreSQL/API tests, 4 browser tests and a production build passed. Hosted end-to-end evidence (27 checks passed on the polished revision) is in hosted-verification.json. Readiness uses /api/health. |
 
 ## Architecture
 
@@ -27,7 +27,7 @@ No diagnostic advice, real patient data, advertising, analytics, paid integratio
 
 ## Operations
 
-- Source is private: https://github.com/Ritik050105/sweety-assessment
+- Source: https://github.com/Ritik050105/sweety-assessment
 - Hosted demo: https://sweety-demo-yuq4.onrender.com
 - Free database expires 25 January 2027 at approximately 22:12 UTC. No paid upgrade is authorized.
 - Auto-deploy and Blueprint auto-sync are off. Push a tested commit, trigger the existing web service deployment, wait for live, then run the hosted verifier.
