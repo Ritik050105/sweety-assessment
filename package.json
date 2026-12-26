@@ -10,7 +10,7 @@
     "db:migrate": "node --env-file=.env server/migrate.js",
     "db:seed": "node --env-file=.env server/seed.js",
     "client": "vite --host 127.0.0.1",
-    "build": "vite build",
+    "build": "node scripts/build.mjs",
     "start": "node --env-file=.env server/index.js",
     "db:local": "node scripts/local-db.js",
     "test:browser": "node --env-file=.env node_modules/@playwright/test/cli.js test"

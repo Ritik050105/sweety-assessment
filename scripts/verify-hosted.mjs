@@ -104,6 +104,16 @@ try {
   await page.screenshot({path:'docs/screenshots/hosted-mobile.png',fullPage:true});
   check('390px viewport has no horizontal overflow',await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth));
   check('No browser runtime errors',failures.length===0);
+  for (const [path,status] of [['/privacy',200],['/terms',200],['/not-a-page',404]]) {
+    const response=await context.request.get(origin+path,{headers:{Accept:'text/html'}});
+    check('Hosted page status '+path,response.status()===status);
+  }
+  await page.goto(origin+'/privacy');
+  await page.getByRole('heading',{name:'Privacy & cookies'}).waitFor();
+  check('Hosted privacy notice renders',true);
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.goto(origin);
+  check('Reduced-motion transition disabled',await page.locator('button').first().evaluate(el=>getComputedStyle(el).transitionDuration==='0s'));
   output.note='Only synthetic accounts were created. Test readings were deleted. No real personal data was used. Browser timing is observational, not a zero-lag guarantee.';
   await writeFile('docs/hosted-verification.json',JSON.stringify(output,null,2)+'\n');
   console.log(JSON.stringify(output,null,2));

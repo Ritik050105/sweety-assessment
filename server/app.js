@@ -18,7 +18,7 @@ function credentials(body, registering) {
     throw new InputError('Please enter a valid email address.');
   if (typeof password !== 'string' || password.length < 8 || Buffer.byteLength(password, 'utf8') > 72)
     throw new InputError('Use a password of at least 8 characters and at most 72 UTF-8 bytes.');
-  return { name: name?.trim(), email: email.trim().toLowerCase(), password };
+  return { name: typeof name === 'string' ? name.trim() : undefined, email: email.trim().toLowerCase(), password };
 }
 
 export function createApp(pool, { origin = process.env.APP_ORIGIN || 'http://localhost:5173',
@@ -43,6 +43,7 @@ export function createApp(pool, { origin = process.env.APP_ORIGIN || 'http://loc
   // A fixed dummy hash keeps missing-account login checks on the bcrypt path as well.
   const dummyHash = bcrypt.hashSync('dummy-password-not-a-user', 12);
   async function issueSession(res, user) {
+    await pool.query('DELETE FROM sessions WHERE expires_at <= $1', [now()]);
     const token = randomBytes(32).toString('hex');
     const expires = new Date(now().getTime() + 7 * 86400000);
     await pool.query('INSERT INTO sessions(token_hash,user_id,expires_at) VALUES($1,$2,$3)',

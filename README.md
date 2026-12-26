@@ -1,5 +1,7 @@
 # Sweety
 
+Live synthetic demo: **https://sweety-demo-yuq4.onrender.com**. Free hosting can take about a minute to wake.
+
 A small glucose journal built with **React, Express/Node.js and PostgreSQL** for a take-home assignment.
 Record up to four daily readings and review daily, month-to-date and previous-calendar-month reports.
 
@@ -14,7 +16,7 @@ Commands below run from the repository root. Use `localhost` in the browser.
 
 ### Option A: project-local PostgreSQL (used on Windows for this demo)
 
-This optional development helper starts real PostgreSQL on **127.0.0.1:55432**.
+This optional development helper starts real PostgreSQL on **127.0.0.1:15432**.
 It installs no Windows service and stores its database and generated password in ignored `.local-db/`.
 The npm helper version has a beta suffix; it is development tooling, not an application dependency.
 
@@ -83,8 +85,8 @@ npm run build
 - **Browser tests:** require the seeded app at http://localhost:5173 and the API. Use installed Edge on Windows. On other platforms run `npx playwright install chromium` once. Tests register a synthetic account, exercise CRUD and reports, then remove that test account. They also regenerate demo screenshots.
 - **Build:** creates `dist/`. To serve this built client directly from Express, set `APP_ORIGIN=http://localhost:3001` in your local `.env`, run `npm start`, and open that origin. Restore `APP_ORIGIN=http://localhost:5173` for Vite development.
 
-Verified on Windows on 24 December 2026: **8 domain + 7 API + 2 browser tests passed**, and the client build passed.
-See [verification details](docs/verification.md). The standard external PostgreSQL setup and HTTPS deployment were not separately tested.
+Verified on Windows on 27 December 2026: **10 domain/runtime + 7 API + 4 browser tests passed**, and the client build passed.
+See [verification details](docs/verification.md). The hosted HTTPS demo was verified through real browser/API flows. External PostgreSQL setup instructions were not separately tested.
 
 ## Environment variables
 
@@ -148,4 +150,8 @@ All screenshots show only the synthetic demo account.
 - Improvements with more time: split the small app into focused components/routes, add versioned migrations, expired-session cleanup, password recovery, broader accessibility/browser testing and configurable timezones. Production deployment would also need HTTPS, a least-privilege database role, shared rate limiting and operational monitoring.
 - Optional Redis, doctor roles, background jobs and charts are deliberately omitted to keep the required workflow understandable.
 - AI assistance was used to implement, test and document this project. The candidate should review and understand every change before submission; this repository does not claim unaided human authorship.
-- The repository is local only at this checkpoint. Public GitHub publication and sending the submission are pending the owner's review and approval.
+- The demo is deployed at https://sweety-demo-yuq4.onrender.com. Source remains in a private GitHub repository. Public source publication and sending the submission are pending the owner's review and approval.
+
+## Release and hosting
+
+See [release review](docs/release-review.md), [deployment notes](docs/deployment.md) and [hosted verification](docs/hosted-verification.json). The demo database expires on 25 January 2027; free hosting may sleep. No employer email has been sent.

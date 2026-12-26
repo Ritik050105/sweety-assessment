@@ -47,6 +47,10 @@ test('demo screenshots at desktop and mobile sizes', async ({ page }) => {
   await page.getByLabel('Email', { exact:true }).fill('demo@sweety.example');
   await page.getByLabel('Password', { exact:true }).fill('SweetyDemo2026!');
   await page.getByRole('button', { name:'Log in', exact:true }).click();
+  const demoPool = new pg.Pool({ connectionString: process.env.DATABASE_URL });
+  const demoDate = (await demoPool.query("SELECT max(r.date)::text AS date FROM readings r JOIN users u ON u.id=r.user_id WHERE u.email='demo@sweety.example'")).rows[0].date;
+  await demoPool.end();
+  await page.getByLabel('Selected date', {exact:true}).fill(demoDate);
   await expect(page.getByText('4 / 4', { exact:true })).toBeVisible();
   await page.screenshot({ path:'docs/screenshots/02-daily-desktop.png', fullPage:true });
   await page.getByRole('button', { name:'Previous month', exact:true }).click();
