@@ -1,0 +1,35 @@
+{
+  "origin": "https://sweety-demo-yuq4.onrender.com",
+  "revision": "fd0b52f1a3e206fa76947d24dde0f8a70854dacd",
+  "checkedAt": "2026-12-26T22:14:44.754Z",
+  "checks": [
+    "HTTPS health 200",
+    "HTTPS UI registration",
+    "Secure HttpOnly SameSite=Strict cookie",
+    "UI create and duplicate-slot error",
+    "UI update persists after reload",
+    "Second isolated synthetic account",
+    "Other user cannot list reading",
+    "Other user cannot report reading",
+    "Other user cannot update reading",
+    "Other user cannot delete reading",
+    "Cross-origin mutation rejected",
+    "Hosted input rejected: {\"date\":\"2026-12-27\",\"slot\":\"After lunch\",\"value\":100}",
+    "Hosted input rejected: {\"date\":\"2026-12-26\",\"slot\":\"After lunch\",\"value\":39}",
+    "Hosted input rejected: {\"date\":\"2026-12-26\",\"slot\":\"After lunch\",\"value\":600.5}",
+    "Inclusive month-to-date aggregate",
+    "Previous calendar month boundaries and aggregate",
+    "UI previous-month report",
+    "UI deletion and synthetic reading cleanup",
+    "Logged-out API rejects access",
+    "HTTPS UI login",
+    "390px viewport has no horizontal overflow",
+    "No browser runtime errors"
+  ],
+  "performance": {
+    "description": "10 sequential warm HTTPS report requests from professor; includes network latency, not a load test",
+    "p50Ms": 124,
+    "p95Ms": 377
+  },
+  "note": "Only synthetic accounts were created. Test readings were deleted. No real personal data was used. Browser timing is observational, not a zero-lag guarantee."
+}

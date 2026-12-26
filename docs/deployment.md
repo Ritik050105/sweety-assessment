@@ -11,3 +11,5 @@ Free Render services sleep after idle periods and may take about a minute to wak
 
 Reference: https://render.com/docs/free
 Verification status: awaiting first hosted deployment.
+
+Initial hosted verification: https://sweety-demo-yuq4.onrender.com, commit fd0b52f, Render deploy dep-dco3o0kipgvc73e75mn0 (live). 22 HTTPS/browser/security checks passed. Warm report latency sample: p50 124 ms, p95 377 ms (10 requests, not a load test). Database expiry: 2027-01-25 22:12 UTC. Evidence: hosted-verification.json.
