@@ -22,9 +22,10 @@ function credentials(body, registering) {
 }
 
 export function createApp(pool, { origin = process.env.APP_ORIGIN || 'http://localhost:5173',
-  production = process.env.NODE_ENV === 'production', now = () => new Date() } = {}) {
+  production = process.env.NODE_ENV === 'production', trustProxyHops = 0, now = () => new Date() } = {}) {
   const app = express();
   app.disable('x-powered-by');
+  app.set('trust proxy', trustProxyHops);
   app.use(helmet());
   app.use(express.json({ limit: '16kb' }));
   app.use(cookieParser());
