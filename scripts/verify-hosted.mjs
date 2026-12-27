@@ -98,7 +98,19 @@ try {
   await page.getByLabel('Password',{exact:true}).fill('SweetyDemo2026!');
   await page.getByRole('button',{name:'Log in',exact:true}).click();
   await page.getByRole('heading',{name:'Hello, Demo User.'}).waitFor();
-  await page.getByText('4 / 4',{exact:true}).waitFor();
+  // Seed data is intentionally not rewritten each day. Find an existing sample date.
+  let sampleDate, sampleCount;
+  for (const candidate of [...new Set([process.env.DEMO_SAMPLE_DATE, today, first, previousStart].filter(Boolean))]) {
+    const response = await request(context,'/readings?date='+candidate);
+    assert.equal(response.status(),200);
+    const rows = (await response.json()).readings;
+    if (rows.length) { sampleDate=candidate; sampleCount=rows.length; break; }
+  }
+  assert.ok(sampleDate,'No demo sample found; set DEMO_SAMPLE_DATE to an existing seeded date.');
+  await page.getByLabel('Selected date',{exact:true}).fill(sampleDate);
+  await page.getByText(sampleCount+' / 4',{exact:true}).waitFor();
+  output.demoSampleDate=sampleDate;
+  check('Existing demo sample is visible without rewriting seed data',true);
   await page.screenshot({path:'docs/screenshots/hosted-desktop.png',fullPage:true});
   await page.setViewportSize({width:390,height:844});
   await page.screenshot({path:'docs/screenshots/hosted-mobile.png',fullPage:true});

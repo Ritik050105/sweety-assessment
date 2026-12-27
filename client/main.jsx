@@ -11,7 +11,11 @@ async function api(path, options = {}) {
       headers: { 'Content-Type': 'application/json', 'X-Sweety-Request': '1', ...options.headers } });
   } catch { throw new Error(options.method ? 'Connection interrupted. Reload the journal to check whether the change was saved before trying again.' : 'Cannot reach Sweety. Check that the server is running, then retry.'); }
   if (response.status === 204) return null;
-  const data = await response.json().catch(() => ({ error: 'The server is unavailable. Please try again.' }));
+  const data = await response.json().catch(() => {
+    const error = new Error('Could not read the server response. Reload before retrying a change.');
+    error.status = response.status;
+    throw error;
+  });
   if (!response.ok) { const error = new Error(data.error); error.status = response.status; throw error; }
   return data;
 }
