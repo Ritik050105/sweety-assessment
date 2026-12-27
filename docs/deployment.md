@@ -15,3 +15,5 @@ The initial hosted deployment is complete.
 Initial hosted verification: https://sweety-demo-yuq4.onrender.com, commit fd0b52f, Render deploy dep-dco3o0kipgvc73e75mn0 (live). 22 HTTPS/browser/security checks passed. Warm report latency sample: p50 124 ms, p95 377 ms (10 requests, not a load test). Database expiry: 2027-01-25 22:12 UTC. Evidence: hosted-verification.json.
 
 Polished deployment: revision 46424695c0d921e0aeecb4c50e9a02ad3a5f8ae6, Render deploy dep-dco3qeks728c73ftttag (live). The hosted verifier recorded 27 checks passed and 122 ms median / 163 ms p95 for ten sequential warm report requests. This is not a load test. See hosted-verification.json and hosted screenshots.
+
+Final application deployment: revision 58dadf0c7c897cf51f049e5617a601c4580e56ee, Render deploy dep-dcocc1sipgvc73f0ruig, live at 2026-12-27 08:02:44 UTC. The final hosted run passed 28 checks at 08:03:18 UTC. Ten warm report requests measured p50 132 ms / p95 585 ms, including network time. The current hosted-verification.json and hosted screenshots record this revision; later documentation-only commits do not change the running application.

@@ -7,7 +7,7 @@ One assistant performed these responsibilities sequentially. No separate agents,
 | Product / requirements | Mapped the Kenpath brief to registration, bcrypt login, user-owned CRUD, all value/date/slot limits, daily/MTD/previous-month reports, synthetic seed, README and screenshots. Public GitHub source approved after review; employer submission remains a separate approval gate. |
 | UX / brand | Custom S-and-dot SVG mark; pine #146b5d, ink #203b37, cream #fff9ed and marigold #edc777. Responsive cards, explicit UTC dates, labels, friendly empty/error states, keyboard skip link and restrained hover transitions. Reduced motion disables transitions/animations. No claim of trademark clearance or global logo uniqueness. |
 | Engineering / security | Parameterized SQL, owner predicates, database constraints, bcrypt cost 12, opaque hashed session tokens, seven-day expiry, HttpOnly/SameSite/Secure cookies, exact-origin/header checks, rate limiting and HTTPS production validation. Separate hosted synthetic database; no local data transferred. |
-| QA / release | 10 domain/runtime tests, 7 real PostgreSQL/API tests, 4 browser tests and a production build passed. Hosted end-to-end evidence (27 checks passed on the polished revision) is in hosted-verification.json. Readiness uses /api/health. |
+| QA / release | 10 domain/runtime tests, 7 real PostgreSQL/API tests, 7 browser tests and a production build passed. Hosted end-to-end evidence (28 checks passed on the polished revision) is in hosted-verification.json. Readiness uses /api/health. |
 
 ## Architecture
 
@@ -44,3 +44,5 @@ No diagnostic advice, real patient data, advertising, analytics, paid integratio
 - [Render free plan limits](https://render.com/docs/free): sleeping, database expiry and quotas.
 - [Render environment variables](https://render.com/docs/environment-variables): production origin and port.
 
+
+Final acceptance review: [submission readiness](submission-readiness.md). Revision 58dadf0 fixes unreadable-response handling and adds recovery/form-validation regression tests. Warm hosted report samples: p50 132 ms, p95 585 ms across ten requests, including network time.

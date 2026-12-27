@@ -68,7 +68,7 @@ The schema script is idempotent for this initial schema; it is not a general mig
 - Password: `SweetyDemo2026!`
 
 The seed creates synthetic readings on today, the first of this month, and the first/last of the previous month (UTC).
-If the demo account already exists, it leaves it unchanged.
+If the demo account already exists, it leaves it unchanged. On the hosted demo, select **1 December 2026** to see the verified sample readings; an empty day is expected when no readings were recorded.
 The public demo password is intentional and must never be reused for a real account.
 
 ## Tests and build
@@ -85,8 +85,8 @@ npm run build
 - **Browser tests:** require the seeded app at http://localhost:5173 and the API. Use installed Edge on Windows. On other platforms run `npx playwright install chromium` once. Tests register a synthetic account, exercise CRUD and reports, then remove that test account. They also regenerate demo screenshots.
 - **Build:** creates `dist/`. To serve this built client directly from Express, set `APP_ORIGIN=http://localhost:3001` in your local `.env`, run `npm start`, and open that origin. Restore `APP_ORIGIN=http://localhost:5173` for Vite development.
 
-Verified on Windows on 27 December 2026: **10 domain/runtime + 7 API + 4 browser tests passed**, and the client build passed.
-See [verification details](docs/verification.md). The polished hosted HTTPS demo passed 27 browser/API/security checks on revision 4642469 (see hosted verification). External PostgreSQL setup instructions were not separately tested.
+Verified on Windows on 27 December 2026: **10 domain/runtime + 7 API + 7 browser tests passed (24 total)**, and the client build passed.
+See [verification details](docs/verification.md). The polished hosted HTTPS demo passed 28 browser/API/security checks on revision 58dadf0 (see hosted verification). External PostgreSQL setup instructions were not separately tested.
 
 ## Environment variables
 
@@ -97,6 +97,9 @@ See [verification details](docs/verification.md). The polished hosted HTTPS demo
 | PORT | API port; default 3001 (Vite proxy also expects 3001) |
 | APP_ORIGIN | Exact browser origin allowed for mutations; http://localhost:5173 in development |
 | NODE_ENV | development locally; production enables Secure session cookies and requires HTTPS |
+| TRUST_PROXY_HOPS | 0 locally; 1 only behind the single trusted Render reverse proxy |
+| RENDER_EXTERNAL_URL | Render-provided HTTPS origin, used when APP_ORIGIN is omitted |
+| LOCAL_DB_PORT | Optional project-local PostgreSQL port; default 15432; keep database URLs consistent |
 
 No JWT or session-signing secret is required: opaque random session tokens are stored as hashes in PostgreSQL.
 Never commit `.env` or `.local-db/`; both are ignored.
@@ -150,11 +153,11 @@ All screenshots show only the synthetic demo account.
 - Dates before 1900 and future dates are rejected. Email addresses are trimmed and lowercased. Passwords require at least 8 characters and no more than 72 UTF-8 bytes, matching bcrypt's input limit.
 - Monthly means the entire previous calendar month relative to the selected date. For 15 October: daily = 15 October, month-to-date = 1–15 October, monthly = 1–30 September.
 - Average is rounded in PostgreSQL to one decimal; the UI always displays that decimal.
-- Improvements with more time: split the small app into focused components/routes, add versioned migrations, expired-session cleanup, password recovery, broader accessibility/browser testing and configurable timezones. A real production service would also need a least-privilege database role, shared rate limiting and operational monitoring beyond the demo.
+- Improvements with more time: split the small app into focused components/routes, add versioned migrations, password recovery, broader accessibility/browser testing and configurable timezones. A real production service would also need a least-privilege database role, shared rate limiting and operational monitoring beyond the demo.
 - Optional Redis, doctor roles, background jobs and charts are deliberately omitted to keep the required workflow understandable.
 - AI assistance was used to implement, test and document this project. The candidate should review and understand every change before submission; this repository does not claim unaided human authorship.
-- The demo is deployed at https://sweety-demo-yuq4.onrender.com. Source: https://github.com/Ritik050105/sweety-assessment. The deployed application code is revision 4642469; later documentation records its verification.
+- The demo is deployed at https://sweety-demo-yuq4.onrender.com. Source: https://github.com/Ritik050105/sweety-assessment. The deployed application code is revision 58dadf0; later documentation records its verification.
 
 ## Release and hosting
 
-See [release review](docs/release-review.md), [deployment notes](docs/deployment.md) and [hosted verification](docs/hosted-verification.json). The demo database expires on 25 January 2027; free hosting may sleep. No employer email has been sent.
+See [submission readiness](docs/submission-readiness.md), [release review](docs/release-review.md), [deployment notes](docs/deployment.md) and [hosted verification](docs/hosted-verification.json). The demo database expires on 25 January 2027; free hosting may sleep. No employer email has been sent.

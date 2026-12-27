@@ -16,7 +16,7 @@
 The supplied screenshots already satisfy the screenshot deliverable. If recording later:
 
 - 0:00–0:20: open the login screen and sign in with the demo account.
-- 0:20–0:45: show four daily slots and the summary. Select an earlier date with no readings to show the empty state.
+- 0:20–0:45: select 1 December 2026 on the hosted demo to show the seeded daily slots and summary. Select an earlier date with no readings to show the empty state.
 - 0:45–1:15: add a synthetic reading of 110. Attempt the same slot again to show the clear duplicate error.
 - 1:15–1:40: edit to 120, then show that the summary changed. Delete with the confirmation prompt.
 - 1:40–2:10: select today's date, switch to month-to-date and previous month, and point to the displayed date boundaries.
